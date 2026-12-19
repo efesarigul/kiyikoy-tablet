@@ -54,9 +54,11 @@
 
   // Tam ekran isteği doğrudan oyuncunun dokunuşundan yapılmalı.
   const nativeFull = ()=>document.fullscreenElement || document.webkitFullscreenElement
-  const installed = navigator.standalone || matchMedia('(display-mode: standalone)').matches ||
-    (matchMedia('(display-mode: fullscreen)').matches && !nativeFull())
-  let triedFull = false
+  // Ana ekrandan açılan uygulamada saat ve pil çubuğu kalabilir. Bu yüzden
+  // standalone tam ekran sayılmaz, orada da tam ekran istenir.
+  const standalone = !!navigator.standalone || matchMedia('(display-mode: standalone)').matches
+  const alreadyFull = !standalone && matchMedia('(display-mode: fullscreen)').matches && !nativeFull()
+  let triedFull = false, fullBlocked = false
   function fullLabel() {
     const active = !!nativeFull()
     const label = active ? 'Tam ekrandan çık' : 'Tam ekran'
@@ -78,7 +80,8 @@
         await root.webkitRequestFullscreen()
       } else throw Error('Tam ekran desteklenmiyor')
     } catch {
-      if (manual) el('kurulum').showModal()
+      if (standalone) full.hidden = fullBlocked = true
+      else if (manual) el('kurulum').showModal()
     }
     fullLabel()
   }
@@ -86,7 +89,7 @@
   document.addEventListener('webkitfullscreenchange',fullLabel)
   full.onclick = ()=>fullscreen(true)
   canvas.addEventListener('pointerup',e=>{
-    if (touch && e.pointerType==='touch' && mode===0 && !installed && !triedFull && !nativeFull()) fullscreen(false)
+    if (touch && e.pointerType==='touch' && mode===0 && !alreadyFull && !triedFull && !nativeFull()) fullscreen(false)
   },true)
 
   function setAim(active) {
@@ -211,7 +214,7 @@
     const inGame = touch && (land || boat || scope)
     const toolbar = inGame ? el('araclar') : el('sayfa')
     if(full.parentElement!==toolbar) toolbar.append(full)
-    full.hidden = !!installed || (!inGame && mode!==0) || !el('kapak').hidden
+    full.hidden = alreadyFull || fullBlocked || (!inGame && mode!==0) || !el('kapak').hidden
     el('ayar').hidden = !touch || mode!==0 || !el('kapak').hidden
     el('bak').hidden = panel
     el('araclar').hidden = !inGame

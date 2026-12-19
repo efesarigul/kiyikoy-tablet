@@ -3,6 +3,7 @@
 body{margin:0;background:#082b35;color:var(--yazi);font:500 16px/1.4 system-ui,sans-serif;overscroll-behavior:none;overflow:hidden}
 main,#oyun,#bak,#kumanda,#kapak,aside{position:absolute;inset:0;width:100%;height:100%}
 main{position:fixed}
+@media(display-mode:standalone){main{height:100vh}}
 #oyun{outline:none;display:block}
 [hidden]{display:none!important}
 #kapak,aside{display:flex;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(ellipse at 50% 28%,#1b5461,#092e3b 48%,#031b27)}
