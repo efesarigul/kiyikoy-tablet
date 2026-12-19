@@ -24,6 +24,7 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke
 #tam,#dur{padding:0;width:clamp(44px,6.5vh,60px)}
 #cubuk{width:calc(2.36 * var(--birim));aspect-ratio:1;position:absolute;bottom:calc(var(--alt) + 1.5vh);left:var(--sol);display:grid;place-items:center;border:2px solid #fff6cd70;background:#071e2959;box-shadow:inset 0 0 0 8px #04233325,0 0 14px #0002;border-radius:50%}
 #cubuk svg{position:absolute;width:100%;height:100%;opacity:.79}
+#kumanda[data-mode="1"] #cubuk{bottom:max(10vh,env(safe-area-inset-bottom))}
 #cubuk i{pointer-events:none;width:42%;aspect-ratio:1;border-radius:50%;background:#103644d9;border:2px solid #ffe3a4c9;box-shadow:0 4px 12px #05172188,inset 0 0 0 5px #ffffff10}
 #cubuk.kos i{border-color:var(--altin);background:#94662d}
 #aksiyon{position:absolute;right:var(--sag);bottom:var(--alt);display:grid;grid-template-columns:repeat(3,var(--birim));grid-template-rows:repeat(2,var(--birim));gap:calc(var(--birim)*.14);align-items:center;justify-items:center}
