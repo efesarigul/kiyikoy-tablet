@@ -5,8 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#082b35">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kıyıköy">
+<link rel="manifest" href="oyun.webmanifest">
+<link rel="apple-touch-icon" href="kiyi-192.png">
 <title>Kıyıköy · Son Fener</title>
-<link rel="stylesheet" href="kiyi.css">
+<link rel="stylesheet" href="kiyi.css?v=3">
 <link rel="icon" href="fener.svg">
 </head>
 <body>
@@ -20,6 +24,12 @@
     <p id="durum" role="status">Kıyı hazırlanıyor…</p>
     <button id="tekrar" hidden>Yeniden dene</button>
   </section>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute;width:0;height:0">
+    <defs>
+      <symbol id="hedef" viewBox="0 0 32 32"><circle cx="16" cy="16" r="10"/><path d="M16 2v8m0 12v8M2 16h8m12 0h8"/><circle cx="16" cy="16" r="1.3" fill="currentColor"/></symbol>
+      <symbol id="mermi" viewBox="0 0 32 32"><g transform="rotate(36 16 16)" stroke-width="1.7"><path d="M11 20V10Q12 5 16 2Q20 5 21 10V20ZM11 24H21V28H11Z" fill="currentColor"/><path d="M15 10v7" stroke="#37200c"/></g></symbol>
+    </defs>
+  </svg>
   <div id="kumanda" hidden>
     <div id="bak"></div>
     <nav id="araclar">
@@ -32,23 +42,45 @@
       <svg viewBox="0 0 100 100"><path d="m45 13 5-5 5 5m32 32 5 5-5 5M45 87l5 5 5-5M13 45l-5 5 5 5" /></svg>
       <i></i>
     </div>
+    <div id="arpacik" aria-hidden="true" hidden><i></i></div>
+    <button id="solAtes" class="tetik" data-bit="6" aria-label="Sol ateş" hidden><svg viewBox="0 0 32 32"><use href="#mermi"/></svg></button>
     <div id="aksiyon">
       <button data-bit="9" id="kac">Kaçın</button>
       <button data-bit="8" id="zipla">Zıpla</button>
       <button data-bit="5" id="kullan">Kullan <small>E</small></button>
       <button data-bit="10" id="agir">Ağır</button>
-      <button data-bit="7" id="nisan">Kalkan</button>
-      <button data-bit="6" id="ates">Vur</button>
+      <button data-bit="7" id="nisan"><svg viewBox="0 0 32 32"><use href="#hedef"/></svg><span>Kalkan</span></button>
+      <button data-bit="6" id="ates" class="tetik"><svg viewBox="0 0 32 32"><use href="#mermi"/></svg><span>Vur</span></button>
     </div>
     <button id="ozel" data-bit="16">Doldur</button>
     <div id="esya"></div>
     <button data-bit="14" id="kapat">Kapat</button>
     <button data-bit="5" id="ileri">Devam</button>
   </div>
-  <button id="tam" hidden aria-label="Tam ekran"><svg viewBox="0 0 24 24"><path d="M3 9V3H9 M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg></button>
+  <div id="sayfa">
+    <button id="ayar" hidden>Dokunmatik ayarları</button>
+    <button id="tam" hidden aria-label="Tam ekran"><svg viewBox="0 0 24 24"><path d="M3 9V3H9 M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg><span>Tam ekran</span></button>
+  </div>
+  <dialog id="secenekler" aria-labelledby="ayarBaslik">
+    <h2 id="ayarBaslik">Dokunmatik ayarları</h2>
+    <label>Kamera hızı <output for="serbest"></output><input id="serbest" type="range" min="50" max="180" step="5"></label>
+    <label>Nişan hızı <output for="hassas"></output><input id="hassas" type="range" min="40" max="160" step="5"></label>
+    <label><input type="checkbox" id="otomatik"> Ateş ederken nişan al</label>
+    <label><input type="checkbox" id="cift"> Sol ateş düğmesini göster</label>
+    <p>Nişanı açık tutmak için <b>Nişan</b> düğmesine bir kez dokun. Sağ ateş düğmesini sürükleyerek hedefi takip et. Soldan ateş ederken sağ elinle etrafa bakabilirsin.</p>
+    <p><b>İlk silah</b> · Doğu koyunda ters kayıkların yanındaki su tabancasını al. İkinci bölümde silahın hazır.</p>
+    <footer><button id="varsayilan">Sıfırla</button><button class="onay" id="tamam">Tamam</button></footer>
+  </dialog>
+  <dialog id="kurulum" aria-labelledby="kurBaslik">
+    <h2 id="kurBaslik">Adres çubuğu olmadan oyna</h2>
+    <p>Bu tarayıcı tam ekranı açamadı. Oyunu ana ekrana ekleyip simgesinden açabilirsin.</p>
+    <p><b>iPad · Safari</b><br>Paylaş → Ana Ekrana Ekle → Web Uygulaması Olarak Aç → Ekle</p>
+    <p><b>Android · Chrome</b><br>Menü → Ana ekrana ekle → Yükle</p>
+    <button class="onay" id="anladim">Tamam</button>
+  </dialog>
   <aside><img alt="" src="fener.svg"><strong>Tableti yatay çevir</strong><span>Kıyıköy yatay ekranda oynanır.</span></aside>
 </main>
-<script src="kumanda.js"></script>
+<script src="kumanda.js?v=3"></script>
 <script src="yukle.js"></script>
 </body>
 </html>

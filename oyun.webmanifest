@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Kıyıköy · Son Fener",
+  "short_name": "Kıyıköy",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#082b35",
+  "theme_color": "#082b35",
+  "icons": [
+    { "src": "kiyi-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "kiyi-512.png", "type": "image/png", "sizes": "512x512" }
+  ]
+}
