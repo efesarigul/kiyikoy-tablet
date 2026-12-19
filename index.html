@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#082b35">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Kıyıköy · Son Fener</title>
+<link rel="stylesheet" href="kiyi.css">
+<link rel="icon" href="fener.svg">
+</head>
+<body>
+<main>
+  <canvas id="oyun" tabindex="-1" aria-label="Kıyıköy · Son Fener"></canvas>
+  <section id="kapak">
+    <img alt="" src="fener.svg">
+    <h1>KIYIKÖY</h1>
+    <div class="alt">SON FENER</div>
+    <progress max="100" value="0"></progress>
+    <p id="durum" role="status">Kıyı hazırlanıyor…</p>
+    <button id="tekrar" hidden>Yeniden dene</button>
+  </section>
+  <div id="kumanda" hidden>
+    <div id="bak"></div>
+    <nav id="araclar">
+      <button data-bit="14" aria-label="Duraklat" id="dur"><svg viewBox="0 0 24 24"><path d="M8 6v12M16 6v12" stroke-width="4"/></svg></button>
+      <button data-bit="11">İpucu</button>
+      <button data-bit="12" id="defter">Defter</button>
+      <button data-bit="13" id="harita">Harita</button>
+    </nav>
+    <div id="cubuk" role="application" aria-label="Hareket">
+      <svg viewBox="0 0 100 100"><path d="m45 13 5-5 5 5m32 32 5 5-5 5M45 87l5 5 5-5M13 45l-5 5 5 5" /></svg>
+      <i></i>
+    </div>
+    <div id="aksiyon">
+      <button data-bit="9" id="kac">Kaçın</button>
+      <button data-bit="8" id="zipla">Zıpla</button>
+      <button data-bit="5" id="kullan">Kullan <small>E</small></button>
+      <button data-bit="10" id="agir">Ağır</button>
+      <button data-bit="7" id="nisan">Kalkan</button>
+      <button data-bit="6" id="ates">Vur</button>
+    </div>
+    <button id="ozel" data-bit="16">Doldur</button>
+    <div id="esya"></div>
+    <button data-bit="14" id="kapat">Kapat</button>
+    <button data-bit="5" id="ileri">Devam</button>
+  </div>
+  <button id="tam" hidden aria-label="Tam ekran"><svg viewBox="0 0 24 24"><path d="M3 9V3H9 M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg></button>
+  <aside><img alt="" src="fener.svg"><strong>Tableti yatay çevir</strong><span>Kıyıköy yatay ekranda oynanır.</span></aside>
+</main>
+<script src="kumanda.js"></script>
+<script src="yukle.js"></script>
+</body>
+</html>

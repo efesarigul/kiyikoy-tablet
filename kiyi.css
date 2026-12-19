@@ -1,0 +1,44 @@
+*{box-sizing:border-box;touch-action:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+:root{--birim:clamp(48px,min(7vw,11vh),90px);--sag:max(2.5vw,env(safe-area-inset-right));--sol:max(3vw,env(safe-area-inset-left));--alt:max(4vh,env(safe-area-inset-bottom));--altin:#ffc76b;--yazi:#fff7e4}
+body{margin:0;background:#082b35;color:var(--yazi);font:500 16px/1.4 system-ui,sans-serif;overscroll-behavior:none;overflow:hidden}
+main,#oyun,#bak,#kumanda,#kapak,aside{position:absolute;inset:0;width:100%;height:100%}
+main{position:fixed}
+#oyun{outline:none;display:block}
+[hidden]{display:none!important}
+#kapak,aside{display:flex;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(ellipse at 50% 28%,#1b5461,#092e3b 48%,#031b27)}
+#kapak img,aside img{width:min(18vh,125px)}
+h1{font:bold min(9vh,76px)/1.05 Georgia,serif;margin:3vh 0 0;letter-spacing:.08em;padding-left:.08em}
+.alt{color:var(--altin);letter-spacing:.45em;padding-left:.45em;font-weight:600;font-size:min(2.7vh,20px);margin:1vh 0 6vh}
+progress{width:min(62vw,340px);height:5px;border-radius:4px;border:none;appearance:none;background:#365660;accent-color:var(--altin)}
+progress::-webkit-progress-bar{background:#365660;border-radius:4px}
+progress::-webkit-progress-value{background:var(--altin);border-radius:4px}
+#durum{color:#c3deda;font-size:15px;margin:16px;text-align:center;max-width:80vw}
+#kumanda{pointer-events:none}
+#bak,#cubuk,#esya,button{pointer-events:auto}
+button{border:1.5px solid #ffe6aa9c;background:#062833cb;color:#fff9e9;border-radius:100px;box-shadow:0 3px 8px #0012183d,inset 0 0 0 3px #fff1cf0e;text-shadow:0 1px 2px #0009;display:flex;align-items:center;justify-content:center;gap:3px;cursor:pointer;padding:0 .9em;min-width:44px;min-height:44px;font:650 clamp(12px,1.35vw,18px)/1 system-ui,sans-serif}
+button.aktif,button:active,#ates.aktif,#kullan.aktif{color:#092c33;background:#ffcf7a;border-color:#fff2cd;text-shadow:none;transform:scale(.94)}
+svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#araclar{position:absolute;top:max(1vh,env(safe-area-inset-top));left:19vw;display:flex;gap:.6vw}
+#araclar button,#tam,#kapat,#ileri{height:clamp(44px,6.5vh,60px)}
+#tam,#kapat{position:absolute;top:max(1.5vh,env(safe-area-inset-top));right:var(--sag)}
+#tam,#dur{padding:0;width:clamp(44px,6.5vh,60px)}
+#cubuk{width:calc(2.36 * var(--birim));aspect-ratio:1;position:absolute;bottom:calc(var(--alt) + 1.5vh);left:var(--sol);display:grid;place-items:center;border:2px solid #fff6cd70;background:#071e2959;box-shadow:inset 0 0 0 8px #04233325,0 0 14px #0002;border-radius:50%}
+#cubuk svg{position:absolute;width:100%;height:100%;opacity:.79}
+#cubuk i{pointer-events:none;width:42%;aspect-ratio:1;border-radius:50%;background:#103644d9;border:2px solid #ffe3a4c9;box-shadow:0 4px 12px #05172188,inset 0 0 0 5px #ffffff10}
+#cubuk.kos i{border-color:var(--altin);background:#94662d}
+#aksiyon{position:absolute;right:var(--sag);bottom:var(--alt);display:grid;grid-template-columns:repeat(3,var(--birim));grid-template-rows:repeat(2,var(--birim));gap:calc(var(--birim)*.14);align-items:center;justify-items:center}
+#aksiyon button,#ozel{padding:0;width:var(--birim);height:var(--birim);box-shadow:0 3px 10px #0003,inset 0 0 0 4px #ffffee0e}
+#kullan{grid-area:1/3;border:2px solid #91ead8;background:#0b595ad9;flex-direction:column}
+#kullan small{font-size:10px;color:#ffda8d}
+#ates{grid-area:2/3;background:#d79031e6;border:2px solid #ffe1a4;color:#191b16;text-shadow:none;font-size:clamp(14px,1.6vw,22px)}
+#nisan{grid-area:2/2}
+#agir{grid-area:2/1}
+#zipla{grid-area:1/2}
+#kac{grid-area:1/1}
+#ozel{position:absolute;right:var(--sag);bottom:calc(var(--alt) + var(--birim)*2.28)}
+#esya{position:absolute;left:50%;transform:translateX(-50%);width:min(41.71875vw,74.1667vh);height:max(44px,min(5.47vw,9.73vh));bottom:0;display:flex}
+#esya button{flex:1;border:none;box-shadow:none;background:none;padding:0;min-width:0;min-height:0}
+#ileri{position:absolute;bottom:var(--alt);right:var(--sag)}
+aside{display:none}
+@media(orientation:portrait){body.dokunmatik aside{display:flex;gap:16px;z-index:10}aside strong{font:600 25px Georgia,serif}aside span{color:#bad6d4}}
+@media(max-height:455px){:root{--birim:clamp(44px,7vw,54px)}#araclar{left:18vw}#araclar button{padding:0 8px}}

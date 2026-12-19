@@ -1,0 +1,15 @@
+Kıyıköy • Şövalye modelleri
+
+Black Gold Knight
+“Knight with Cape (auto-rigged, Idle / Walk / Run” — HI3D.cc
+https://sketchfab.com/3d-models/knight-with-cape-auto-rigged-idle-walk-run-6640834cd5b64771ad99105b3c16c1a0
+https://sketchfab.com/hi3dcc
+
+Pale Knight
+“Pale Knight Animated” — mara3m
+https://sketchfab.com/3d-models/pale-knight-animated-9594a385689745eb89effb9f57d72142
+https://sketchfab.com/relloksator
+
+Both models and their bundled animations are licensed under CC BY 4.0.
+https://creativecommons.org/licenses/by/4.0/
+Adaptations for Kıyıköy include scaling, additional poses and motion blending, game effects, and a mesh unit correction on Pale Knight.
